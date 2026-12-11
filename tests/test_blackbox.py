@@ -1,5 +1,3 @@
-#!/usr/bin/env python3
-
 # name:   test_blackbox.py
 # author: nbehrnd@yahoo.com
 

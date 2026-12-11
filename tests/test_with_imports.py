@@ -1,9 +1,7 @@
-#!/usr/bin/env python3
-
-# name:   test_blackbox.py
+# name:   test_with_imports.py
 # author: nbehrnd@yahoo.com
 
-"""tests for saturate_murcko_scaffolds.py with function imports
+"""Tests for saturate_murcko_scaffolds.py with function imports.
 
 This file provides pytest checks for script `saturate_murcko_scaffolds.py`.
 Complementary to the ones in `test_blackbox.py`, this script imports and
