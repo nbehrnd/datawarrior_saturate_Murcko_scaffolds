@@ -1,7 +1,7 @@
-name: tox_pytest_mypy
+name: CI_tox_datawarrior_clustersort
 
 # name    : tox.yml
-# purpose : larger CI if deemed necessary
+# purpose : the larger CI / pytest if deemed necessary
 
 on:
   workflow_dispatch:  # the manual trigger
@@ -14,8 +14,15 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest] # , macos-latest]
+        os: [ubuntu-latest, windows-latest]
         python-version: ["3.11", "3.12", "3.13", "3.14", "3.15"]
+
+        # [2026-12-10 Thu]: check
+        #
+        # - https://github.com/orgs/community/discussions/211885
+        # - https://github.com/orgs/community/discussions/215182
+        #
+        # if testing with runner image `macos-latest` is again suitable.
 
     env:
       UV_PYTHON_PREFERENCE: only-managed   # use uv managed Python interpreters
