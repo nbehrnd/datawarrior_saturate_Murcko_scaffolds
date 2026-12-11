@@ -64,6 +64,24 @@ def test_saturate_carbon(input_smiles: str, output_smiles: str) -> None:
     assert saturate_carbon(input_smiles) == output_smiles
 
 
+@pytest.mark.imported
+@pytest.mark.parametrize(
+    ("input_smiles", "output_smiles"),
+    [
+        (r"c1cnccc1", "c1cNccc1"),
+        (r"[nH]1cccc1", r"[NH]1cccc1"),
+        (r"n1cncnc1", r"N1cNcNc1"),
+        (r"Cl[Sn](Cl)(Cl)Cl", r"Cl[Sn](Cl)(Cl)Cl"),
+    ],
+)
+def test_saturate_nitrogen(input_smiles: str, output_smiles: str) -> None:
+    """Test reduction of nitrogen by capitalization n -> N.
+
+    Input: n of pyridine, pyrrole, 1,3,5-triazine; unchanged retention of
+    'n' in Sn"""
+    assert saturate_nitrogen(input_smiles) == output_smiles
+
+
 # @pytest.mark.imported
 # def test_benzene() -> None:
 #    """Test the reduction of benzene (aromaticity)."""
