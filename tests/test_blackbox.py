@@ -1,11 +1,6 @@
-#!/usr/bin/env python3
-# -*- coding: utf-8 -*-
-
 # name:   test_blackbox.py
 # author: nbehrnd@yahoo.com
-# date:   [2021-02-04 Tue]
-# edit:   [2025-07-21 Mon]
-#
+
 """tests for saturate_murcko_scaffolds.py
 
 This script checks results by script `saturate_murcko_scaffolds.py` with
@@ -248,7 +243,7 @@ def test_pass_input_file_to_cli():
     """saturate multiple SMILES from a file, report to the CLI"""
     molecules = ["c1ccncc1", "[O-]c1ccccc1", "c1c[Sn]cc1", "nCC[C@@H](C)O"]
 
-    with open(file="checker.smi", mode="wt", encoding="utf-8") as newfile:
+    with open(file="checker.smi", mode="w", encoding="utf-8") as newfile:
         for molecule in molecules:
             newfile.write(molecule + "\n")
 

@@ -1,8 +1,7 @@
-name: CI_pytest_mypy
+name: ci.yml
 
 # name    : ci.yml
-# purpose : regularly run pytest and mypy on dw_saturate script
-
+# purpose : the small ci of pre-commit hooks, ruff, mypy, and pytest
 
 on:
   push:
@@ -12,7 +11,7 @@ on:
   pull_request:
     branches:
       - main
-  workflow_dispatch:     # provide the manual trigger
+  workflow_dispatch:  # provide the manual trigger
 
 # prevent concurrency of workflows (rule GH102):
 concurrency:
@@ -20,6 +19,22 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  test_precommit:
+    runs-on: ubuntu-latest
+    env:
+      UV_PYTHON_PREFERENCE: only-managed  # use uv managed Python interpreters
+    steps:
+      - uses: actions/checkout@v7
+
+      - name: Setup uv and latest Python 3 known to uv
+        uses: astral-sh/setup-uv@v7
+        with:
+          python-version: "3"
+          enable-cache: true
+
+      - run: uv tool install pre-commit
+      - run: pre-commit run --all-files
+
   test_source:
     runs-on: ubuntu-latest
     env:
@@ -27,7 +42,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup uv and latest Python 3
+      - name: Setup uv and latest Python 3 known to uv
         uses: astral-sh/setup-uv@v7
         with:
           python-version: "3"
@@ -36,18 +51,22 @@ jobs:
       - run: uv sync --locked --all-extras --dev
       - run: uv run ruff check .
       - run: uv run ruff format .
+      - run: uv run mypy src/saturate_murcko_scaffolds/saturate_murcko_scaffolds.py
 
   test_work:
+    needs:
+      - test_precommit
+      - test_source
     strategy:
       matrix:
         os: [macos-latest, ubuntu-latest, windows-latest]
     runs-on: ${{ matrix.os }}
     env:
-      UV_PYTHON_PREFERENCE: only-managed  # use uv managed Python interpreters
+      UV_PYTHON_PREFERENCE: only-managed
     steps:
       - uses: actions/checkout@v7
 
-      - name: Setup uv and latest Python 3
+      - name: Setup uv and latest Python 3 known to uv
         uses: astral-sh/setup-uv@v7
         with:
           python-version: "3"
@@ -56,4 +75,3 @@ jobs:
       - run: uv python list --only-installed  # spot what uv sees
       - run: uv sync --locked --all-extras --dev
       - run: uv run pytest
-      - run: uv run mypy src/saturate_murcko_scaffolds/saturate_murcko_scaffolds.py
