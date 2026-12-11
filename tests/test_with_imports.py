@@ -44,11 +44,32 @@ def test_saturate_bonds_drop(input_smiles: str, output_smiles: str) -> None:
 
 
 @pytest.mark.imported
-def test_benzene() -> None:
-    """Test the reduction of benzene (aromaticity)."""
-    input_smiles = r"c1ccccc1"
-    output_smiles = r"C1CCCCC1"
+@pytest.mark.parametrize(
+    ("input_smiles", "output_smiles"),
+    [
+        (r"c1ccccc1", "C1CCCCC1"),
+        (r"[nH]1cccc1", r"[nH]1CCCC1"),
+        (r"c1ccncc1", "C1CCnCC1"),
+        (r"[Na+].c1[cH-]ccc1", r"[Na+].C1[CH-]CCC1"),
+        (r"F[B-](F)(F)F.c1[cH+]ccccc1", "F[B-](F)(F)F.C1[CH+]CCCCC1"),
+        (r"Cl[Sc](Cl)Cl", r"Cl[Sc](Cl)Cl"),
+    ],
+)
+def test_saturate_carbon(input_smiles: str, output_smiles: str) -> None:
+    """Test reduction of carbon by capitalization c -> C.
+
+    Input: benzene -> cyclohexane; carbons in pyrrole, pyridine,
+    sodium cyclopentadienide, tropylium tetrafluoroborate; unchanged
+    retention of "c" in scandium chloride."""
     assert saturate_carbon(input_smiles) == output_smiles
+
+
+# @pytest.mark.imported
+# def test_benzene() -> None:
+#    """Test the reduction of benzene (aromaticity)."""
+#    input_smiles = r"c1ccccc1"
+#    output_smiles = r"C1CCCCC1"
+#    assert saturate_carbon(input_smiles) == output_smiles
 
 
 @pytest.mark.imported
