@@ -1,11 +1,8 @@
 #!/usr/bin/env python3
-# -*- coding: utf-8 -*-
 
 # name:   saturate_murcko_scaffolds.py
 # author: nbehrnd@yahoo.com
-# date:   [2019-06-07 Fri]
-# edit:   [2025-07-20 Sun]
-#
+
 """Read Smiles of Murcko scaffolds and return these as 'saturated'.
 
 The Bemis-Murcko scaffold [1] provided by DataWarrior [2] retains
@@ -210,7 +207,7 @@ def process_input_files(input_files: list[str]) -> None:
     """Sequentially process input files with lists of SMILES strings."""
     for file in input_files:
         try:
-            with open(file, mode="r", encoding="utf-8") as source:
+            with open(file, encoding="utf-8") as source:
                 for line in source:
                     smiles = str(line).strip()
                     print(process_smiles(smiles))
