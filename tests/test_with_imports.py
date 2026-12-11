@@ -27,34 +27,19 @@ from saturate_murcko_scaffolds.saturate_murcko_scaffolds import (
 
 
 @pytest.mark.imported
-def test_butene() -> None:
-    """Test the reduction of 1-butene."""
-    input_smiles = r"C=CCC"
-    output_smiles = r"CCCC"
-    assert saturate_bonds(input_smiles) == output_smiles
+@pytest.mark.parametrize(
+    ("input_smiles", "output_smiles"),
+    [
+        (r"C=CCC", "CCCC"),
+        (r"C/C=C/C", "CCCC"),
+        (r"C/C=C\C", "CCCC"),
+        (r"C#CCC", "CCCC"),
+    ],
+)
+def test_saturate_bonds_drop(input_smiles: str, output_smiles: str) -> None:
+    """Test reduction by removal of pound sign, equal sign, or slash.
 
-
-@pytest.mark.imported
-def test_2e_butene() -> None:
-    """Test the reduction of (2E)-butene, (trans) isomer."""
-    input_smiles = r"C/C=C/C"
-    output_smiles = r"CCCC"
-    assert saturate_bonds(input_smiles) == output_smiles
-
-
-@pytest.mark.imported
-def test_2z_butene() -> None:
-    """Test the reduction of (2Z)-butene, (cis)-isomer."""
-    input_smiles = r"C/C=C\C"
-    output_smiles = r"CCCC"
-    assert saturate_bonds(input_smiles) == output_smiles
-
-
-@pytest.mark.imported
-def test_butine() -> None:
-    """Test the reduction of 1-butine for its C-C triple bond."""
-    input_smiles = r"C#CCC"
-    output_smiles = r"CCCC"
+    Input: 1-butene, (2E)- and (2Z)-butene, 1-butine; each to butane."""
     assert saturate_bonds(input_smiles) == output_smiles
 
 
