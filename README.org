@@ -1,7 +1,7 @@
 
 # name: README.org
 # date: 2019-07-22 (YYYY-MM-DD)
-# edit: [2026-11-27 Fri]
+# edit: [2026-12-11 Fri]
 
 #+OPTIONS: toc:nil ^:nil
 
@@ -83,43 +83,31 @@
 
 * Installation
 
-  For normal use, download the most recent Python .whl enclosed in a
-  zip archive distributed on the
-  [[https://github.com/nbehrnd/datawarrior_saturate_Murcko_scaffolds/releases][releases page]].
-  Within e.g., an activated virtual environment, the installation
-  proceeds purely locally in the pattern of
+  New releases (Python .whl and .tar.gz) are distributed on the
+  [[https://github.com/nbehrnd/datawarrior_saturate_Murcko_scaffolds/releases][releases page]].  Within e.g., an activated virtual environment, the
+  installation proceeds purely locally in the pattern of
 
   #+begin_src sh
     pip install saturate_murcko_scaffolds-1.3.1-py3-none-any.whl
   #+end_src
 
-  Intentionally, the Python script and subsequent .whl are set up to
-  work regardless of the underlying operation system
-  (Windows,[fn:PowerShell] Linux, or MacOS) out of the box with the
-  standard library of Python (version 3.11, or higher).
+  Usually, a copy of the GitHub repository provides a more recent
+  (intermediate) version of the tool.  Enter the root of the folder on
+  your CLI and install the utility with uv, or pipx by
 
-  You equally can clone the GitHub repository to then proceed by
-  either command of
-
-  #+begin_src sh
-    pip install .
-    pip install .e
+  #+begin_src shell
+    uv tool install .
+    pipx install .
+    pip install .  # fallback manually managed virtual environment
   #+end_src
 
-  Note (because of ~pip~) this requires a working connection to the
-  internet during the installation.
+  In a manually managed virtually environment, =pip install .= with
+  Python's standard package manager equally is available.
 
-  If you are interested to locally edit and develop further the
-  application, ~pyproject.toml~ lists additional tools like ~flake8~
-  and ~pytest~ distributed on the PyPI to check and improve source
-  code quality.  Then, the command
-
-  #+begin_src sh
-    pip install pyproject.toml[dev]
-  #+end_src
-
-  resolves these dependencies.  Finally, a GNU Makefile provides
-  additional analytic tools.
+  Either installation provide =saturate_murcko_scaffolds= as new
+  command to your CLI.  Depending the operating system (e.g., Linux
+  Debian) and setup (e.g., =.bashrc=) you can set an alias to your
+  preference, too.
 
 * Larger example
 
@@ -141,13 +129,13 @@
    script.  The instructions to the CLI follow the pattern of
 
    #+BEGIN_SRC shell
-     obabel -ismi test_input.smi -O test_input_color.svg -xc10 -xr12 -xl --addinindex
+     obabel test_input.smi -O test_input_color.svg -xc10 -xr12 -xl --addinindex
    #+END_SRC
 
    to generate a =.svg= file (vector representation), or
 
    #+BEGIN_SRC shell
-       obabel -ismi test_input_sat.smi -O test_input_sat_color.png -xc10 -xr12 -xl --addinindex -xp 3000
+       obabel test_input_sat.smi -O test_input_sat_color.png -xc10 -xr12 -xl --addinindex -xp 3000
    #+END_SRC
 
    to generate a bitmap =.png= with structure formulae depicted in a

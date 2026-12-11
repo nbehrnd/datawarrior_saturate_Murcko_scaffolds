@@ -58,8 +58,7 @@ C1CCCCC1
 
 # Installation
 
-For normal use, download the most recent Python .whl enclosed in a zip archive
-distributed on the
+New releases (Python .whl and .tar.gz) are distributed on the
 [releases page](https://github.com/nbehrnd/datawarrior_saturate_Murcko_scaffolds/releases).
 Within e.g., an activated virtual environment, the installation proceeds purely
 locally in the pattern of
@@ -68,30 +67,22 @@ locally in the pattern of
 pip install saturate_murcko_scaffolds-1.3.1-py3-none-any.whl
 ```
 
-Intentionally, the Python script and subsequent .whl are set up to work
-regardless of the underlying operation system (Windows,[^3] Linux, or MacOS) out
-of the box with the standard library of Python (version 3.11, or higher).
+Usually, a copy of the GitHub repository provides a more recent (intermediate)
+version of the tool. Enter the root of the folder on your CLI and install the
+utility with uv, or pipx by
 
-You equally can clone the GitHub repository to then proceed by either command of
-
-```bash
-pip install .
-pip install .e
+```shell
+uv tool install .
+pipx install .
+pip install .  # fallback manually managed virtual environment
 ```
 
-Note (because of `pip`) this requires a working connection to the internet
-during the installation.
+In a manually managed virtually environment, `pip install .` with Python's
+standard package manager equally is available.
 
-If you are interested to locally edit and develop further the application,
-`pyproject.toml` lists additional tools like `flake8` and `pytest` distributed
-on the PyPI to check and improve source code quality. Then, the command
-
-```bash
-pip install pyproject.toml[dev]
-```
-
-resolves these dependencies. Finally, a GNU Makefile provides additional
-analytic tools.
+Either installation provide `saturate_murcko_scaffolds` as new command to your
+CLI. Depending the operating system (e.g., Linux Debian) and setup (e.g.,
+`.bashrc`) you can set an alias to your preference, too.
 
 # Larger example
 
@@ -118,17 +109,17 @@ slashes in lines #18 and #19). Descriptors of stereogenic centers
 copied verbatim.</figcaption>
 </figure>
 
-OpenBabel[^4] is used to illustrate the work of the script. The instructions to
+OpenBabel[^3] is used to illustrate the work of the script. The instructions to
 the CLI follow the pattern of
 
 ```shell
-obabel -ismi test_input.smi -O test_input_color.svg -xc10 -xr12 -xl --addinindex
+obabel test_input.smi -O test_input_color.svg -xc10 -xr12 -xl --addinindex
 ```
 
 to generate a `.svg` file (vector representation), or
 
 ```shell
-obabel -ismi test_input_sat.smi -O test_input_sat_color.png -xc10 -xr12 -xl --addinindex -xp 3000
+obabel test_input_sat.smi -O test_input_sat_color.png -xc10 -xr12 -xl --addinindex -xp 3000
 ```
 
 to generate a bitmap `.png` with structure formulae depicted in a grid of
@@ -150,7 +141,7 @@ secondary alcohols, the script refrains from the assignment of new CIP
 priorities and a corresponding label. It then depends on the program used for a
 visualization, if an explicit wedge is used (e.g., OpenBabel), or the absence of
 information is highlighted (e.g., as question mark in DataWarrior, or the
-project of CDK depict[^5]) as ambiguous. Absolute configuration of stereogenic
+project of CDK depict[^4]) as ambiguous. Absolute configuration of stereogenic
 centers (indicated in SMILES with the `@` sign) already assigned in the input
 however is retained.
 
@@ -164,7 +155,7 @@ The script equally preserves up to one single negative, or single positive
 charge of these five elements (e.g., `[O-]c1ccccc1` about the phenolate anion,
 and `C[N+](c1ccccc1)(C)C` about *N,N,N*-trimethylbenzenaminium cation). Here, it
 can be sensible to «sanitize» the results this script provides by other
-libraries as e.g. RDKit.[^6]
+libraries as e.g. RDKit.[^5]
 
 The capitalization of the five characters is constrained to prevent non sensible
 transformations of e.g., an (implicitly) aromatic atom of tin `[sn]` into the
@@ -183,32 +174,26 @@ Norwid Behrnd, 2019, GPLv3.
 
 # Footnotes
 
-\[^1\]: Bemis, G. W.; Murcko, M. A. The Properties of Known Drugs. 1. Molecular
-Frameworks. *J. Med. Chem.* **1996**, *39*, 2887–2893
-(<https://doi.org/10.1021/jm9602928>).
+[^1]: Bemis, G. W.; Murcko, M. A. The Properties of Known Drugs. 1. Molecular
+    Frameworks. *J. Med. Chem.* **1996**, *39*, 2887–2893
+    (<https://doi.org/10.1021/jm9602928>).
 
-\[^2\]: Sander, T.; Freyss, J.; Von Korff, M.; Rufener, C. DataWarrior: An
-Open-Source Program For Chemistry Aware Data Visualization And Analysis. *J.
-Chem. Inf. Model.* **2015**, *55*, 460–473
-(<https://doi.org/10.1021/ci500588j>). The program, (c) 2002–2024 by Idorsia
-Pharmaceuticals Ltd., is freely available under <http://www.openmolecules.org>.
-For the source code (GPLv3), see <https://github.com/thsa/datawarrior>.
+[^2]: Sander, T.; Freyss, J.; Von Korff, M.; Rufener, C. DataWarrior: An
+    Open-Source Program For Chemistry Aware Data Visualization And Analysis.
+    *J. Chem. Inf. Model.* **2015**, *55*, 460–473
+    (<https://doi.org/10.1021/ci500588j>). The program, (c) 2002–2024 by
+    Idorsia Pharmaceuticals Ltd., is freely available under
+    <http://www.openmolecules.org>. For the source code (GPLv3), see
+    <https://github.com/thsa/datawarrior>.
 
-\[^3\]: Contrasting to `cmd.exe`, Windows' PowerShell may block the execution of
-scripts. The later is adjustable by the command
-`set-executionpolicy remotesigned` while running in the administrator mode. For
-additional details, visit for instance
-[How to enable execution of PowerShell scripts?](https://superuser.com/questions/106360/how-to-enable-execution-of-powershell-scripts)
-on StackExchange/superuser.
+[^3]: <https://github.com/openbabel/openbabel> For the most recent
+    documentation, see <https://open-babel.readthedocs.io/en/latest/>
 
-\[^4\]: <https://github.com/openbabel/openbabel> For the most recent
-documentation, see <https://open-babel.readthedocs.io/en/latest/>
+[^4]: <https://www.simolecule.com/cdkdepict/depict.html> For the mentioned
+    annotation of CIP labels, change `No Annotation` (second pull down menu
+    from the left) to `CIP Stereo Label`.
 
-\[^5\]: <https://www.simolecule.com/cdkdepict/depict.html> For the mentioned
-annotation of CIP labels, change `No Annotation` (second pull down menu from the
-left) to `CIP Stereo Label`.
-
-\[^6\]: For an overview about the freely available RDKit library, see
-[www.rdkit.org](https://www.rdkit.org/). An introduction into the topic of
-«molecular sanitization» is provided in the section of this very title in the
-on-line [RDKit Book](https://www.rdkit.org/docs/RDKit_Book.html).
+[^5]: For an overview about the freely available RDKit library, see
+    [www.rdkit.org](https://www.rdkit.org/). An introduction into the topic of
+    «molecular sanitization» is provided in the section of this very title in
+    the on-line [RDKit Book](https://www.rdkit.org/docs/RDKit_Book.html).
