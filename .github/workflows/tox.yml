@@ -1,4 +1,4 @@
-name: CI_tox_datawarrior_clustersort
+name: CI_tox
 
 # name    : tox.yml
 # purpose : the larger CI / pytest if deemed necessary
@@ -33,7 +33,7 @@ jobs:
       - name: Set up uv
         uses: astral-sh/setup-uv@v7
         with:
-          enable-cache: true
+          enable-cache: false  # `true` is of no benefit for the next runner
 
       - name: Install tox with tox-uv
         run: uv tool install tox --with tox-uv
