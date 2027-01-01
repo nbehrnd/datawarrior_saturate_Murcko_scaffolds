@@ -36,11 +36,11 @@ classifiers = [
 dependencies = []  # None (intentionally only Python's standard library)
 optional-dependencies.dev = [
   "build==1.6.1",
-  "mypy==2.4.1",
+  "mypy==2.5.0",
   "pre-commit==4.7",
   "pytest==9.2",
-  "ruff==0.17.6",
-  "tox==4.67.16",
+  "ruff==0.17.8",
+  "tox==4.71.1",
 ]
 urls.Homepage = "https://github.com/nbehrnd/datawarrior_saturate_Murcko_scaffolds"
 scripts.saturate_murcko_scaffolds = "saturate_murcko_scaffolds.saturate_murcko_scaffolds:main"
@@ -48,11 +48,11 @@ scripts.saturate_murcko_scaffolds = "saturate_murcko_scaffolds.saturate_murcko_s
 [dependency-groups]
 dev = [
   "build==1.6.1",
-  "mypy==2.4.1",
+  "mypy==2.5.0",
   "pre-commit==4.7",
   "pytest==9.2",
-  "ruff==0.17.6",
-  "tox==4.67.16",
+  "ruff==0.17.8",
+  "tox==4.71.1",
 ]
 
 [tool.ruff]
